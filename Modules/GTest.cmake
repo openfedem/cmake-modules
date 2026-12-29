@@ -15,15 +15,9 @@ endif ( POLICY CMP0057 )
 if ( POLICY CMP0074 )
   cmake_policy ( SET CMP0074 NEW ) # using <package>_ROOT variables
 endif ( POLICY CMP0074 )
-if ( POLICY CMP0144 )
-  cmake_policy ( SET CMP0144 OLD ) # ignoring <PACKAGE>_ROOT variables
-endif ( POLICY CMP0144 )
 
 # Find the GoogleTest framework for unit testing
-find_path ( GTEST_ROOT gtest.h PATHS "$ENV{GTEST_ROOT}/include/gtest" )
-if ( GTEST_ROOT )
-  find_package ( GTest )
-endif ( GTEST_ROOT )
+find_package ( GTest )
 
 if ( GTest_FOUND )
   message ( STATUS "NOTE : Configuring with C++ unit tests." )
@@ -34,7 +28,8 @@ if ( GTest_FOUND )
     if ( ${ARGC} GREATER 1 )
       target_link_libraries ( ${TARGET} ${ARGN} )
     endif ( ${ARGC} GREATER 1 )
-    target_link_libraries ( ${TARGET} ${GTEST_LIBRARIES} ${GTEST_MAIN_LIBRARIES} )
+    target_link_libraries ( ${TARGET} ${GTEST_LIBRARIES} )
+    target_link_libraries ( ${TARGET} ${GTEST_MAIN_LIBRARIES} )
     if ( LINUX )
       target_link_libraries ( ${TARGET} pthread )
     endif ( LINUX )
